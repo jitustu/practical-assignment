@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Practical</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#003366;--teal:#0b5d6f;--gold:#f2a71b;--dark:#0f172a;--surface:#f9f9f9;--text:#1f2937;--muted:#64748b}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{font:16px/1.65 Inter,sans-serif;color:var(--text);background:var(--surface)}
+h1,h2,h3{font-family:Montserrat,sans-serif;font-weight:700;color:var(--navy);line-height:1.15}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1280px;margin:auto;padding:0 32px}
+.icon{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{position:fixed;inset:0 0 auto;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);box-shadow:0 1px 5px #0002}
+header .wrap{height:96px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;gap:16px;align-items:center}
+.mark{width:48px;height:48px;border-radius:4px;background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;display:grid;place-items:center;font:700 20px Montserrat,sans-serif}
+.logo b{display:block;font:700 18px/1.2 Montserrat,sans-serif;color:var(--navy);letter-spacing:.5px}
+.logo small{font-size:12px;letter-spacing:1.3px;color:var(--muted)}
+nav{display:flex;gap:32px;align-items:center;font-size:14px;font-weight:500;color:var(--navy)}
+nav a:not(.btn):hover{color:var(--gold)}
+.btn{display:inline-block;border:0;border-radius:4px;padding:16px 32px;font:600 16px Inter,sans-serif;cursor:pointer;background:var(--navy);color:#fff}
+nav .btn{padding:10px 24px;font-size:14px}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.line{background:none;border:1px solid #ffffff66}
+.btn:hover{filter:brightness(1.1)}
+#menu{display:none;background:none;border:0;color:var(--navy);padding:8px}
+.hero{min-height:800px;padding:180px 0 130px;display:flex;align-items:center;color:#fff;background:
+ radial-gradient(circle at 58% 35%,#1454a066,transparent 38%),radial-gradient(circle at 40% 70%,#0b8d7e55,transparent 40%),
+ repeating-linear-gradient(0deg,#ffffff08 0 1px,transparent 1px 56px),repeating-linear-gradient(90deg,#ffffff08 0 1px,transparent 1px 56px),#030b1c}
+.hero .wrap{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.hero .eyebrow{color:var(--gold)}
+h1{font-size:clamp(40px,5.6vw,68px);line-height:1;color:#fff;margin-bottom:28px}
+h1 span{color:var(--gold);display:block}
+.hero p{font-size:18px;color:#d6dee9}
+.actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
+.facts{background:#ffffff1c;border:1px solid #ffffff33;border-radius:12px;padding:32px;backdrop-filter:blur(8px)}
+.facts h2{color:#fff;font-size:20px;display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.facts h2:before{content:"";width:32px;height:4px;background:var(--gold)}
+.facts p{font-size:16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #ffffff26;margin-top:24px;padding-top:20px;font-size:14px;color:#d6dee9}
+.stats b{display:block;font:700 30px Montserrat,sans-serif;color:var(--gold)}
+.values{position:relative;margin-top:-40px;background:#fff;border-radius:12px;box-shadow:0 20px 40px -15px #0002;padding:64px 32px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.values .icon{box-sizing:content-box;padding:10px;border-radius:50%;background:#f1f5f9;color:var(--teal);margin-bottom:14px}
+.values h3{font-size:17px;margin-bottom:6px}
+.values p,.card p,.project p{font-size:14px;color:var(--muted)}
+section.block{padding:96px 0}
+.white{background:#fff}
+h2.big{font-size:36px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.about h2.big:after{content:"";display:block;width:80px;height:4px;background:var(--gold);margin:28px 0 32px}
+.about p{color:var(--muted);margin-bottom:22px}
+.approach{display:flex;gap:18px;background:#fff;border-radius:8px;padding:24px;box-shadow:0 1px 4px #0001}
+.approach .icon{color:var(--gold)}
+.approach p{font-size:14px;margin:6px 0 0}
+.approach h3{font-size:16px}
+.team h2{font-size:24px;margin:20px 0 32px}
+.person{display:flex;gap:24px;align-items:center;background:#fff;border-radius:12px;padding:24px;margin-bottom:24px;box-shadow:0 12px 30px -14px #0002}
+.avatar{width:88px;height:88px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;font:700 26px Montserrat,sans-serif}
+.person h3{font-size:18px}
+.person p{color:var(--teal);font-size:14px;margin:4px 0 0}
+.center{text-align:center;max-width:780px;margin:0 auto 64px}
+.center p:last-child,.lead{color:var(--muted);margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.card{background:var(--surface);border:1px solid #f1f1f1;border-radius:12px;padding:34px 32px;transition:.25s}
+.card:hover,.project:hover{transform:translateY(-4px);box-shadow:0 20px 40px -18px #0004}
+.card .icon{box-sizing:content-box;padding:14px;background:#fff;border-radius:8px;color:var(--navy);margin-bottom:22px;box-shadow:0 1px 3px #0001}
+.card h3,.project h3{font-size:20px;margin-bottom:12px}
+.card ul{padding-left:18px;font-size:14px;color:var(--muted);margin-top:10px}
+summary{cursor:pointer;margin-top:12px;font-size:12px;font-weight:600;letter-spacing:.6px;color:#a86c00;list-style:none}
+summary:after{content:" ⌄"}
+details[open] summary:after{content:" ⌃"}
+.project{background:#fff;border-radius:12px;padding:34px 32px;text-align:center;box-shadow:0 20px 40px -20px #0002;display:flex;flex-direction:column;align-items:center;transition:.25s}
+.project .icon{width:36px;height:36px;box-sizing:content-box;padding:22px;border-radius:16px;background:#f1f5f9;color:var(--teal);margin-bottom:24px}
+.tag{margin-top:auto;border:1px solid #e8edf2;background:var(--surface);border-radius:20px;padding:4px 16px;font-size:10px;font-weight:600;letter-spacing:1px;color:var(--navy)}
+.project p{margin-bottom:24px}
+.contact{background:var(--navy)}
+.panel{display:grid;grid-template-columns:2fr 3fr;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -20px #0008}
+.info{background:var(--teal);color:#fff;padding:48px}
+.info h2{color:#fff;font-size:30px;margin-bottom:16px}
+.info div{display:flex;gap:14px;margin-top:22px;font-size:14px}
+.info .icon{width:20px;height:20px;color:var(--gold)}
+form{padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+label{font-size:14px;font-weight:500}
+input,textarea{display:block;width:100%;margin-top:6px;padding:12px 16px;border:1px solid #d9dee5;border-radius:6px;background:var(--surface);font:16px Inter,sans-serif}
+.full{grid-column:1/-1}
+#sent{color:var(--teal);font-weight:600}
+footer{background:var(--dark);color:#94a3b8;text-align:center;padding:80px 20px 40px;font-size:14px}
+footer .mark{margin:0 auto 14px;width:40px;height:40px;background:var(--navy)}
+footer b{display:block;color:#fff;font:700 18px Montserrat,sans-serif}
+footer em{font-style:normal;font-size:12px;letter-spacing:1px;color:var(--gold)}
+footer p{margin-top:28px}
+@media(max-width:900px){
+ #menu{display:block}
+ nav{display:none;position:absolute;top:96px;left:0;right:0;flex-direction:column;gap:20px;padding:24px;background:#fff;box-shadow:0 10px 20px #0002}
+ nav.open{display:flex}
+ .hero .wrap,.about,.panel{grid-template-columns:1fr}
+ .hero{padding-top:150px}
+ .values,.grid{grid-template-columns:1fr 1fr}
+ .values{margin-left:16px;margin-right:16px}
+}
+@media(max-width:600px){.wrap{padding:0 20px}.values,.grid,form{grid-template-columns:1fr}form,.info{padding:28px}h2.big{font-size:29px}.avatar{width:68px;height:68px;font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+ <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.500 8 8 9 4.500-1 8-4 8-9V6zM9 12l2 2 4-4"/></symbol>
+ <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-1 1-1 2-1 4H9c0-2 0-3-1-4"/></symbol>
+ <symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19C4 9 10 4 20 4c0 10-5 16-13 14M4 21c2-6 6-9 11-11"/></symbol>
+ <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-5 3-7 7-7s7 2 7 7M16 4a4 4 0 0 1 0 8M19 14c2 1 3 3 3 7"/></symbol>
+ <symbol id="case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 20V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v15"/></symbol>
+ <symbol id="layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12"/></symbol>
+ <symbol id="hat" viewBox="0 0 24 24"><path d="M3 16h18v3H3zM5 16v-2a7 7 0 0 1 14 0v2M10 12V6h4v6"/></symbol>
+ <symbol id="alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.1"/></symbol>
+ <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></symbol>
+ <symbol id="clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zM9 14l2 2 4-4"/></symbol>
+ <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+ <symbol id="drop" viewBox="0 0 24 24"><path d="M12 3s7 7 7 12a7 7 0 0 1-14 0c0-5 7-12 7-12zM9 15a3 3 0 0 0 3 3"/></symbol>
+ <symbol id="bridge" viewBox="0 0 24 24"><path d="M2 16h20M6 5v15M18 5v15M2 12c2 0 4-3 4-7 2 8 10 8 12 0 0 4 2 7 4 7"/></symbol>
+ <symbol id="map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.500"/></symbol>
+ <symbol id="phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2z"/></symbol>
+ <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+ <symbol id="bars" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+</svg>
+
+<header><div class="wrap">
+ <a class="logo" href="#home"><span class="mark">A</span><span><b>AURORA</b><small>PLANNING &amp; ENGINEERING</small></span></a>
+ <button id="menu" aria-label="Menu" aria-expanded="false"><svg class="icon"><use href="#bars"/></svg></button>
+ <nav><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a class="btn" href="#contact">Contact Us</a></nav>
+</div></header>
+
+<main>
+<section class="hero" id="home"><div class="wrap">
+ <div>
+  <p class="eyebrow">Excellence in Engineering</p>
+  <h1>Engineering Solutions <span>Beyond Limits.</span></h1>
+  <p>Practical, durable designs for towns and the people who live in them, from the first site plan to the finished road.</p>
+  <div class="actions"><a class="btn gold" href="#services">Explore Our Work</a><a class="btn line" href="#contact">Start a Project</a></div>
+ </div>
+ <aside class="facts"><h2>Quick Facts</h2><p>Our team plans streets, water systems and public buildings, and prepares communities for floods and storms.</p>
+  <div class="stats"><div><b>30+</b>Years Experience</div><div><b>50+</b>Projects Delivered</div></div></aside>
+</div></section>
+
+<div class="wrap" style="padding:0"><section class="values" aria-label="Our values">
+ <div><svg class="icon"><use href="#shield"/></svg><h3>Integrity</h3><p>Open, honest work that clients can check at every stage.</p></div>
+ <div><svg class="icon"><use href="#bulb"/></svg><h3>Innovation</h3><p>Fresh ideas that solve hard problems at a sensible cost.</p></div>
+ <div><svg class="icon"><use href="#leaf"/></svg><h3>Sustainability</h3><p>Plans that respect budgets, land and water together.</p></div>
+ <div><svg class="icon"><use href="#users"/></svg><h3>Client Focus</h3><p>Your goals shape each decision we make.</p></div>
+</section></div>
+
+<section class="block" id="about"><div class="wrap about">
+ <div><p class="eyebrow">Who We Are</p><h2 class="big">About Aurora Planning &amp; Engineering</h2>
+  <p>We bring urban planners and civil engineers together under one roof, so a project keeps the same team from early planning to handover.</p>
+  <p>Our people work on municipal, transport and land-use projects of every size, for cities and small towns alike.</p>
+  <div class="approach"><svg class="icon"><use href="#case"/></svg><div><h3>Our Approach</h3><p>We listen to local people first, then match their needs with sound technical work.</p></div></div></div>
+ <div class="team"><h2>Meet Our Leadership</h2>
+  <div class="person"><span class="avatar">CE</span><div><h3>Team Member One</h3><p>Director | Civil &amp; Structural Engineer</p></div></div>
+  <div class="person"><span class="avatar">TP</span><div><h3>Team Member Two</h3><p>Director | Transportation Planner</p></div></div>
+  <div class="person"><span class="avatar">FE</span><div><h3>Team Member Three</h3><p>Project Engineer / Field Engineer</p></div></div></div>
+</div></section>
+
+<section class="block white" id="services"><div class="wrap">
+ <div class="center"><p class="eyebrow">Our Expertise</p><h2 class="big">Comprehensive Engineering &amp; Planning</h2><p>Six connected services that combine technical skill with local knowledge.</p></div>
+ <div class="grid">
+  <article class="card"><svg class="icon"><use href="#layout"/></svg><h3>Planning &amp; Design</h3><p>Land-use plans that leave room for a community to grow.</p><details><summary>LEARN MORE</summary><ul><li>Site suitability studies</li><li>Environmental assessments</li><li>Area development plans</li></ul></details></article>
+  <article class="card"><svg class="icon"><use href="#hat"/></svg><h3>Civil Infrastructure</h3><p>Design and upkeep of the roads and structures a town relies on.</p><details><summary>LEARN MORE</summary><ul><li>Road and highway design</li><li>Water and sewer lines</li><li>Bridge inspection and repair</li></ul></details></article>
+  <article class="card"><svg class="icon"><use href="#alert"/></svg><h3>Disaster &amp; Risk</h3><p>Risk maps and safety plans prepared before the emergency comes.</p><details><summary>LEARN MORE</summary><ul><li>Flood mapping</li><li>Hazard assessments</li><li>Emergency planning</li></ul></details></article>
+  <article class="card"><svg class="icon"><use href="#globe"/></svg><h3>GIS &amp; Geomatics</h3><p>Accurate mapping and 3D models that track how land changes.</p><details><summary>LEARN MORE</summary><ul><li>Remote sensing</li><li>Urban growth tracking</li><li>Asset mapping</li></ul></details></article>
+  <article class="card"><svg class="icon"><use href="#clip"/></svg><h3>Project Management</h3><p>Clear schedules and cost control from tender to completion.</p><details><summary>LEARN MORE</summary><ul><li>Capital planning</li><li>Tender and contract support</li><li>Construction coordination</li></ul></details></article>
+  <article class="card"><svg class="icon"><use href="#chip"/></svg><h3>Research &amp; AI</h3><p>Data models that help predict when infrastructure needs care.</p><details><summary>LEARN MORE</summary><ul><li>Machine learning analysis</li><li>Infrastructure forecasting</li><li>Staff training</li></ul></details></article>
+ </div>
+</div></section>
+
+<section class="block" id="projects"><div class="wrap">
+ <p class="eyebrow">Featured Work</p><h2 class="big">Projects We Delivered</h2><p class="lead" style="margin-bottom:48px">A sample of our engineering and planning work.</p>
+ <div class="grid">
+  <article class="project"><svg class="icon"><use href="#drop"/></svg><h3>Water Storage &amp; Mitigation</h3><p>Storage systems that hold back sudden floodwater and keep supply steady.</p><span class="tag">MUNICIPAL SERVICE</span></article>
+  <article class="project"><svg class="icon"><use href="#bridge"/></svg><h3>Bridge Rehabilitation</h3><p>Structural checks and repairs that keep older bridges safe for daily use.</p><span class="tag">INFRASTRUCTURE</span></article>
+  <article class="project"><svg class="icon"><use href="#map"/></svg><h3>Urban &amp; Regional Planning</h3><p>Land-use plans that balance homes, business and open space.</p><span class="tag">CONSULTING</span></article>
+ </div>
+</div></section>
+
+<section class="block contact" id="contact"><div class="wrap"><div class="panel">
+ <div class="info"><h2>Get in Touch</h2><p>Have a project in mind? Tell us what you want to build.</p>
+  <div><svg class="icon"><use href="#pin"/></svg>123 Demo Road, Demo City</div>
+  <div><svg class="icon"><use href="#phone"/></svg>+000 000 0000</div>
+  <div><svg class="icon"><use href="#mail"/></svg>hello@example.com</div></div>
+ <form id="form">
+  <label>Full Name<input name="name" autocomplete="name" required></label>
+  <label>Email Address<input type="email" name="email" autocomplete="email" required></label>
+  <label class="full">Project Details<textarea name="message" rows="4" placeholder="Tell us about your project" required></textarea></label>
+  <button class="btn full">Send Message</button>
+  <p class="full" id="sent" role="status"></p>
+ </form>
+</div></div></section>
+</main>
+
+<footer><span class="mark">A</span><b>Aurora Planning &amp; Engineering</b><em>INNOVATIVE INFRASTRUCTURE SOLUTIONS</em>
+<p>Student practical project. This is a practice page, not the official company website.</p></footer>
+
+<script>
+var menu=document.getElementById('menu'),nav=document.querySelector('nav');
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=function(){toggle(!nav.classList.contains('open'))};
+nav.onclick=function(){toggle(false)};
+document.getElementById('form').onsubmit=function(e){e.preventDefault();this.reset();document.getElementById('sent').textContent='Demo form: no message was sent.'};
+</script>
+</body>
+</html>

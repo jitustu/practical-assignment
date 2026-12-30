@@ -1,0 +1,14 @@
+*{box-sizing:border-box}body{margin:0;font:17px/1.6 "Segoe UI",system-ui,sans-serif;color:#2b2118;background:#fff}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px max(20px,calc(50vw - 520px));border-bottom:1px solid #e8ded0}
+nav{display:flex;gap:24px}a{color:#8a3b1c}.brand{font:700 24px Georgia,serif;text-decoration:none}nav a{text-decoration:none}
+main{max-width:1080px;margin:auto;padding:48px 20px 80px}h1{font:700 clamp(32px,5vw,50px)/1.15 Georgia,serif;margin:0 0 16px}h2{font:700 28px Georgia,serif}
+.hero{background:#f3e7d3;padding:64px 40px;border-radius:14px}.hero p{max-width:520px}
+.btn{display:inline-block;background:#8a3b1c;color:#fff;border:0;border-radius:6px;padding:13px 26px;font:600 16px "Segoe UI",sans-serif;text-decoration:none;cursor:pointer;margin-top:18px}.btn:hover{background:#6f2d13}
+:focus-visible{outline:3px solid #e0a03a;outline-offset:2px}
+#products{display:grid;grid-template-columns:1fr 1fr;gap:28px}.card{text-decoration:none;color:inherit}.card img,.product img{width:100%;border-radius:12px;display:block}.card h3{margin:14px 0 0}.card p{margin:0;color:#8a3b1c;font-weight:600}
+.product,.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}.price{font-size:26px;font-weight:700;color:#8a3b1c}
+label{display:block;margin-bottom:16px;font-weight:600}input{display:block;width:100%;padding:11px;border:1px solid #c9b9a3;border-radius:6px;font:inherit;margin-top:4px}#qty{width:90px}
+.row{display:flex;gap:18px;align-items:center;border-bottom:1px solid #e8ded0;padding:14px 0}.row img{width:76px;border-radius:8px}.row div{flex:1}.link{background:none;border:0;color:#8a3b1c;text-decoration:underline;cursor:pointer;font:inherit}
+.line{display:flex;justify-content:space-between;padding:8px 0}.total{border-top:2px solid #2b2118;font-size:20px;margin-top:8px}
+footer{text-align:center;padding:24px;color:#6d5f50;border-top:1px solid #e8ded0;font-size:14px}
+@media(max-width:700px){.product,.two{grid-template-columns:1fr;gap:24px}#products{gap:14px}.hero{padding:36px 22px}}
